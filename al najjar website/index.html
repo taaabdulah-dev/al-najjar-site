@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Al-Najjar — Premium Carpentry</title>
+
+  <!-- Modern font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- AOS for scroll animations -->
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
+  <style>
+    :root{
+      --bg:#0f1720;
+      --muted:#8b949e;
+      --accent:#b8862f; /* gold-ish */
+      --card:#ffffff;
+      --radius:12px;
+      --max-width:1200px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;color:#0b1220;background:#fff}
+    a{color:inherit}
+    /* --- Top navigation --- */
+    .nav {
+      position:sticky; top:0; z-index:1200;
+      backdrop-filter: blur(6px);
+      display:flex;align-items:center;justify-content:space-between;
+      padding:14px 20px; background:rgba(255,255,255,0.65);
+      box-shadow:0 6px 18px rgba(12,18,24,0.06);
+    }
+    .brand {display:flex;align-items:center;gap:12px}
+    
+<div class="logo" style="width:60px; height:60px; overflow:hidden; border-radius:0; background:none; box-shadow:none;">
+  <img src="Desktop_Screenshot_2025.09.28_-_20.56.59.30-removebg-preview.png" 
+       alt="Al-Najjar Logo" 
+       style="width:100%; height:100%; object-fit:contain;">
+</div>
+    }
+    .brand h1{margin:0;font-size:1.05rem}
+    .nav-links{display:flex;gap:18px;align-items:center}
+    .nav-links button, .nav-links a{
+      border:none;background:transparent;padding:8px 12px;border-radius:8px;font-weight:600;color:#0b1220;cursor:pointer;
+      transition:all .18s ease;
+    }
+    .nav-links button:hover,.nav-links a:hover{background:#f3f4f6}
+    .primary-cta{background:linear-gradient(90deg,var(--accent),#ff8a3d); color:white;padding:9px 16px;border-radius:10px;box-shadow:0 6px 18px rgba(184,134,47,0.18)}
+    /* --- Hero --- */
+    .hero {
+      min-height:72vh; display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
+      background: url('hero.jpg') center/cover no-repeat fixed;
+      color:#fff;text-align:center;padding:40px 20px;
+    }
+    .hero .wrap{max-width:var(--max-width);width:100%;display:flex;gap:28px;align-items:center;justify-content:center;flex-wrap:wrap}
+    .hero-left{flex:1;min-width:320px}
+    .hero h2{font-size:clamp(1.6rem,3vw,3.2rem);margin:0 0 6px 0;line-height:1.02;font-weight:700}
+    .hero p{margin:0 0 18px 0;color:rgba(255,255,255,0.92);font-size:1rem}
+    .hero .actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+    .hero .actions .explore{padding:12px 22px;border-radius:10px;background:linear-gradient(90deg,var(--accent),#ff8a3d);color:#fff;border:none;font-weight:700;cursor:pointer}
+    .hero .actions .learn{padding:10px 18px;border-radius:10px;background:rgba(255,255,255,0.12);color:#fff;border:1px solid rgba(255,255,255,0.08)}
+    .hero-right{width:320px;display:flex;justify-content:center}
+    .hero-right img{width:320px;height:auto;border-radius:14px;box-shadow:0 18px 40px rgba(2,6,23,0.45)}
+    /* subtle overlay */
+    .hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,7,18,0.2),rgba(3,7,18,0.65));pointer-events:none}
+    /* --- Main container sections --- */
+    .container{max-width:var(--max-width);margin:0 auto;padding:54px 20px}
+    h3.section-title{font-size:1.4rem;margin:0 0 18px 0}
+    /* --- Work gallery --- */
+    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+    .card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(9,15,25,0.06);cursor:pointer;transition:transform .32s ease, box-shadow .32s ease}
+    .card img{width:100%;height:220px;object-fit:cover;display:block}
+    .card .meta{padding:14px}
+    .card h4{margin:0 0 6px 0;font-size:1.05rem}
+    .card p{margin:0;color:var(--muted);font-size:.95rem}
+    .card:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(9,15,25,0.12)}
+    /* --- Testimonials --- */
+    .testimonials{display:flex;gap:18px;flex-wrap:wrap}
+    .testimonial{flex:1;min-width:220px;background:linear-gradient(180deg,#fff,#fcfcfc);padding:20px;border-radius:12px;box-shadow:0 10px 36px rgba(2,6,23,0.06)}
+    .testimonial p{margin:0;color:var(--muted)}
+    .testimonial h5{margin:12px 0 0 0;font-size:0.95rem}
+    /* --- Magazine button (in section) --- */
+    .magazine-cta{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:10px;background:linear-gradient(90deg,var(--accent),#ff8a3d);color:white;border:none;font-weight:700;cursor:pointer}
+    /* --- Contact form --- */
+    .contact-grid{display:grid;grid-template-columns:1fr 320px;gap:22px;align-items:start}
+    .form input,.form textarea{width:100%;padding:12px;border-radius:8px;border:1px solid #e6e8eb;margin-bottom:10px;font-size:1rem}
+    .form button{padding:12px 18px;border-radius:8px;border:none;background:var(--accent);color:white;font-weight:700;cursor:pointer}
+    /* responsive */
+    @media (max-width:900px){
+      .hero-right{display:none}
+      .contact-grid{grid-template-columns:1fr}
+    }
+@media (max-width:640px){
+  /* Nav adjustments */
+  .nav {
+    flex-direction: column;
+    align-items: center;
+    padding:12px;
+    gap:6px;
+  }
+
+  .brand {
+    justify-content: center;
+  }
+
+  .nav-links {
+    width:100%;
+    display:flex;
+    flex-direction: row; /* horizontal links */
+    flex-wrap: wrap;     /* wrap if too many links */
+    justify-content: center;
+    gap:8px;
+  }
+
+  .nav-links button, .nav-links a {
+    font-size:0.85rem;  /* smaller text */
+    padding:6px 10px;   /* smaller buttons */
+    flex: 0 1 auto;     /* prevent stretching */
+    text-align:center;
+  }
+
+  /* Brand font size */
+  .brand h1{
+    font-size:.95rem;
+    text-align:center;
+  }
+
+  /* Hero adjustments */
+  .hero{
+    min-height:60vh;
+    padding:20px 12px;
+    text-align:center;
+  }
+
+  .hero-left{
+    width:100%;
+  }
+
+  .hero-left h2{
+    font-size:clamp(1.4rem, 5vw, 2rem);
+  }
+
+  .hero-left p{
+    font-size:0.95rem;
+  }
+
+  .hero-right{
+    display:none; /* hides hero image on small screens */
+  }
+
+  .hero .actions{
+    flex-direction: column;
+    gap:10px;
+  }
+
+  /* Magazine overlay adjustments */
+  .mag-overlay {
+    padding: 12px;
+  }
+  .mag-shell {
+    width: 100%;
+    height: 90vh;
+    max-width: 100%;
+    border-radius: 8px;
+    flex-direction: column;
+  }
+  .mag-top {
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 12px;
+  }
+  .mag-title {
+    font-size: 1rem;
+    text-align: center;
+  }
+  .mag-controls {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+  }
+  .mag-pages {
+    flex: 1;
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+  }
+  .mag-scroller {
+    display: flex;
+    width: 100%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+  }
+  .mag-page {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    scroll-snap-align: start;
+    padding: 8px;
+    box-sizing: border-box;
+  }
+  .mag-page img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 6px;
+  }
+  .arrow {
+    top: auto;
+    bottom: 12px;
+    transform: translateY(0);
+    padding: 6px;
+  }
+}
+
+    /* --- Fullscreen magazine overlay --- */
+    .mag-overlay{position:fixed;inset:0;background:rgba(8,12,16,0.92);z-index:2000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .25s ease}
+    .mag-overlay.show{opacity:1;pointer-events:auto}
+    .mag-shell{width:100%;max-width:1100px;height:82vh;background:#0b0b0b;border-radius:14px;box-shadow:0 40px 120px rgba(2,6,23,0.6);position:relative;overflow:hidden;display:flex;flex-direction:column}
+    .mag-top{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid rgba(255,255,255,0.03)}
+    .mag-title{color:#fff;font-weight:700}
+    .mag-controls{display:flex;gap:8px;align-items:center}
+    .mag-controls button{background:transparent;border:1px solid rgba(255,255,255,0.06);color:#fff;padding:8px 10px;border-radius:8px;cursor:pointer}
+    .mag-pages{flex:1;display:flex;align-items:center;overflow:hidden;position:relative}
+    .mag-scroller{display:flex;height:100%;overflow-x:scroll;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
+    .mag-page{min-width:100%;height:100%;flex-shrink:0;display:flex;align-items:center;justify-content:center;scroll-snap-align:start;padding:24px;box-sizing:border-box}
+    .mag-page img{width:100%;height:100%;object-fit:contain;border-radius:8px}
+    .arrow{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,0.45);border:none;color:#fff;padding:12px;border-radius:10px;cursor:pointer;z-index:5}
+    .arrow.left{left:12px} .arrow.right{right:12px}
+    .mag-lang-row{display:flex;gap:12px}
+    .lang-pill{background:rgba(255,255,255,0.06);color:#fff;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,0.04);cursor:pointer}
+    /* small indicator */
+    .page-indicator{color:rgba(255,255,255,0.6);font-size:.95rem}
+    /* hide native scrollbar visually (still usable) */
+    .mag-scroller::-webkit-scrollbar{height:6px} .mag-scroller::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.06);border-radius:999px}
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <div class="nav" role="navigation" aria-label="Main navigation">
+<div class="brand">
+  <!-- Image Logo -->
+  <div class="logo" style="width:60px; height:60px; overflow:hidden; border-radius:8px;">
+    <img src="images\parent-company.png" 
+         alt="Al-Najjar Logo" 
+         style="width:100%; height:100%; object-fit:contain;">
+  </div>
+
+  <!-- Company Name with classic font -->
+  <h1 class="classic-logo">Al-NAJJAR</h1>
+</div>
+
+<!-- Add this inside your <head> if not already -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+.classic-logo {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: 1px;
+  color: #0b1220;
+  margin: 0;
+}
+</style>
+
+    <div class="nav-links">
+      <a href="#home" class="nav-link">Home</a>
+      <a href="#work" class="nav-link">Our Work</a>
+      <button class="nav-link" id="open-mag-btn">Our Magazine</button>
+      <a href="#contact" class="nav-link">Contact</a>
+      <button class="primary-cta" id="cta-contact">Get a Quote</button>
+    </div>
+  </div>
+
+<!-- HERO --> 
+<header id="home" class="hero" data-aos="fade-up" 
+        style="background: url('Al-najjar.png') no-repeat center center/cover; 
+               height: 100vh; 
+               display: flex; 
+               align-items: center; 
+               justify-content: center; 
+               color: white; 
+               text-align: center;">
+
+  <div class="overlay" style="background: rgba(0, 0, 0, 0); padding: 2rem; max-width: 700px;">
+    <h2 style="color:white; text-shadow: 2px 2px 12px rgba(0,0,0,0.7);">Crafting woodwork that lasts generations</h2>
+    <p style="color:white; text-shadow: 1px 1px 8px rgba(0,0,0,0.7);">Al-Najjar — handcrafted kitchens, cabinets & premium aluminum joinery. Built for life, styled for legacy.</p>
+    <div class="actions">
+      <button class="explore" onclick="scrollToSection('work')">Explore Our Work</button>
+      <button class="learn" id="hero-mag-btn">Our Magazine</button>
+    </div>
+  </div>
+</header>
+
+  <!-- WORK -->
+  <main class="container">
+    <section id="work" data-aos="fade-up">
+      <h3 class="section-title">Selected Projects</h3>
+      <div class="gallery">
+        <div class="card" data-aos="fade-up"><img src="images\kitchen-cabinets.webp" alt=""><div class="meta"><h4>Custom Kitchen</h4><p>Solid wood, integrated storage solutions</p></div></div>
+        <div class="card" data-aos="fade-up" data-aos-delay="60"><img src="images\WhatsApp Image 2025-07-19 at 22.00.22.jpeg" alt=""><div class="meta"><h4>Restaurant project </h4><p>custom wood paneling with bold ceiling accents.</p></div></div>
+        <div class="card" data-aos="fade-up" data-aos-delay="120"><img src="images\Desktop Screenshot 2025.09.29 - 18.01.07.64.png" alt=""><div class="meta"><h4>Aluminum Facade</h4><p>Durable, modern exterior trims</p></div></div>
+        <div class="card" data-aos="fade-up" data-aos-delay="180"><img src="images\Desktop Screenshot 2025.09.29 - 17.48.32.74.png" alt=""><div class="meta"><h4>1999 - 2025</h4><p>We use only trusted materials. Our work lasts some of it over 25 years and still in perfect shape. </p></div></div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section data-aos="fade-up">
+      <h3 class="section-title">What clients say</h3>
+      <div class="testimonials">
+        <div class="testimonial" data-aos="fade-right"><p>"Incredible workmanship — arrived on time and the finish is flawless."</p><h5>— Sara Khalaf, Jerusalem</h5></div>
+        <div class="testimonial" data-aos="fade-up" data-aos-delay="80"><p>"Attention to detail. Highly recommended for premium kitchen work."</p><h5>— ahmed S., Shu'afat</h5></div>
+        <div class="testimonial" data-aos="fade-left" data-aos-delay="140"><p>"Fast, clean, professional. They transformed our home."</p><h5>— Liat M., Haifa</h5></div>
+      </div>
+    </section>
+
+    <!-- Magazine teaser (keeps main page clean) -->
+    <section data-aos="fade-up">
+      <h3 class="section-title">Our Magazine</h3>
+      <p style="color:var(--muted);max-width:760px;margin:0 auto 16px;">Explore design trends, materials, case studies and a full catalog in three languages. Open the magazine to view it like a real book.</p>
+      <div style="display:flex;gap:12px;justify-content:center;margin-top:12px">
+        <button class="magazine-cta" onclick="openMagazineOverlay('english')">Read — English</button>
+        <button class="magazine-cta" onclick="openMagazineOverlay('hebrew')">Read — Hebrew</button>
+        <button class="magazine-cta" onclick="openMagazineOverlay('arabic')">Read — Arabic</button>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" data-aos="fade-up">
+      <h3 class="section-title">Contact</h3>
+      <div class="contact-grid">
+<div class="form">
+  <form action="mailto:taaabdulah@gmail.com" method="POST" enctype="text/plain">
+    <input type="text" name="name" placeholder="Your name" required>
+    <input type="email" name="email" placeholder="Your email" required>
+    <textarea name="message" placeholder="Your message" required></textarea>
+    <button type="submit">Send</button>
+  </form>
+</div>
+        <aside style="padding:18px;background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(2,6,23,0.06)">
+          <h4 style="margin-top:0">Contact Info</h4>
+          <p style="margin:6px 0">Phone: +972 58-440-9110</p>
+          <p style="margin:6px 0">Email: taaabdulah@gmail.com</p>
+          <p style="margin:6px 0">Location: al-Eizariya, Palestine</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer style="padding:28px;text-align:center;background:#0b1220;color:#fff">
+    <div style="max-width:var(--max-width);margin:0 auto">
+      <div style="display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:10px">
+        <div class="logo" style="width:36px;height:36px;font-size:14px">NJ</div>
+        <div>Al-Najjar — handcrafted carpentry</div>
+      </div>
+      <div style="color:rgba(255,255,255,0.6);font-size:.95rem">© 2025 Al-Najjar. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- Fullscreen Magazine Overlay (hidden until opened) -->
+  <div id="magOverlay" class="mag-overlay" aria-hidden="true">
+    <div class="mag-shell" role="dialog" aria-modal="true">
+      <div class="mag-top">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="mag-title" id="magShellTitle">Magazine</div>
+          <div class="page-indicator" id="magPageIndicator"> </div>
+        </div>
+
+        <div class="mag-controls">
+          <!-- language pills (shows current language) -->
+          <div class="mag-lang-row" id="magLangRow"></div>
+
+          <button id="magClose" title="Close">Close ✕</button>
+        </div>
+      </div>
+
+      <div class="mag-pages">
+        <button class="arrow left" id="magPrev" aria-label="Previous page">◀</button>
+        <div class="mag-scroller" id="magScroller" tabindex="0" role="region" aria-label="Magazine pages"></div>
+        <button class="arrow right" id="magNext" aria-label="Next page">▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page-flip sound (add your file page-flip.mp3 in project folder) -->
+  <audio id="flipSound" src="page-flip.mp3" preload="auto"></audio>
+
+  <script>
+    /* ------------------- Helpers & Initialization ------------------- */
+    AOS.init({ duration: 900, once: true });
+    // smooth scroll nav anchors
+    document.querySelectorAll('.nav-link').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const href = a.getAttribute('href');
+        if(href && href.startsWith('#')){
+          e.preventDefault();
+          const el = document.querySelector(href);
+          if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+        }
+      });
+    });
+
+    function scrollToSection(id){
+      const el = document.getElementById(id);
+      if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+
+    // basic form handler (demo)
+    function submitForm(){
+      const n = document.getElementById('name').value.trim();
+      const e = document.getElementById('email').value.trim();
+      const m = document.getElementById('message').value.trim();
+      if(!n || !e || !m){ alert('Please fill name, email and message'); return; }
+      alert('Message sent — we will contact you soon.');
+      document.getElementById('name').value=''; document.getElementById('email').value=''; document.getElementById('message').value='';
+    }
+
+    /* ------------------- Magazine overlay logic ------------------- */
+    const magOverlay = document.getElementById('magOverlay');
+    const magScroller = document.getElementById('magScroller');
+    const magShellTitle = document.getElementById('magShellTitle');
+    const magPageIndicator = document.getElementById('magPageIndicator');
+    const magLangRow = document.getElementById('magLangRow');
+
+    // sample pages mapping: replace with your real filenames
+    const MAG_PAGES = {
+      english: ['mag-en-1.jpg','mag-en-2.jpg','mag-en-3.jpg','mag-en-4.jpg'],
+      hebrew:  ['mag-he-1.jpg','mag-he-2.jpg','mag-he-3.jpg'],
+      arabic:  ['mag-ar-1.jpg','mag-ar-2.jpg','mag-ar-3.jpg','mag-ar-4.jpg','mag-ar-5.jpg']
+    };
+
+    let currentLang = null;
+    let currentPages = [];
+    let currentIndex = 0;
+    let pageChangeTimeout = null;
+
+    function openMagazineOverlay(lang){
+      // open overlay and load pages
+      loadMagazine(lang);
+      magOverlay.classList.add('show');
+      magOverlay.setAttribute('aria-hidden','false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    // nav buttons
+    document.getElementById('open-mag-btn').addEventListener('click', ()=> openMagazineOverlay('english'));
+    document.getElementById('hero-mag-btn').addEventListener('click', ()=> openMagazineOverlay('english'));
+    document.getElementById('magClose').addEventListener('click', closeMagazineOverlay);
+
+    function closeMagazineOverlay(){
+      magOverlay.classList.remove('show');
+      magOverlay.setAttribute('aria-hidden','true');
+      document.body.style.overflow = '';
+      magScroller.innerHTML = '';
+      currentLang = null; currentPages = []; currentIndex = 0;
+    }
+
+    function loadMagazine(lang){
+      currentLang = lang;
+      currentPages = MAG_PAGES[lang] || [];
+      currentIndex = 0;
+      magShellTitle.textContent = (lang.charAt(0).toUpperCase()+lang.slice(1)) + ' Magazine';
+      renderLangPills(lang);
+      renderPages(currentPages);
+      updateIndicator();
+      // focus for keyboard
+      setTimeout(()=>magScroller.focus(),300);
+    }
+
+    function renderLangPills(activeLang){
+      magLangRow.innerHTML = '';
+      ['english','hebrew','arabic'].forEach(l=>{
+        const pill = document.createElement('button');
+        pill.className = 'lang-pill';
+        pill.textContent = l.toUpperCase();
+        pill.onclick = ()=> loadMagazine(l);
+        if(l===activeLang) pill.style.background = 'linear-gradient(90deg,var(--accent),#ff8a3d)';
+        magLangRow.appendChild(pill);
+      });
+    }
+
+    function renderPages(pages){
+      magScroller.innerHTML = '';
+      pages.forEach((src, idx)=>{
+        const pg = document.createElement('div');
+        pg.className = 'mag-page';
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = `Page ${idx+1}`;
+        pg.appendChild(img);
+        magScroller.appendChild(pg);
+      });
+
+      // reset scroll
+      magScroller.scrollLeft = 0;
+      currentIndex = 0;
+      updateIndicator();
+      // attach listener to detect page changes (debounced)
+      magScroller.addEventListener('scroll', onMagScroll, {passive:true});
+    }
+
+    function onMagScroll(){
+      if(pageChangeTimeout) clearTimeout(pageChangeTimeout);
+      pageChangeTimeout = setTimeout(()=>{
+        const pageWidth = magScroller.clientWidth;
+        const newIndex = Math.round(magScroller.scrollLeft / pageWidth);
+        if(newIndex !== currentIndex){
+          currentIndex = newIndex;
+          playFlipSound();
+          updateIndicator();
+        }
+      },80);
+    }
+    function updateIndicator(){
+      magPageIndicator.textContent = (currentIndex+1) + ' / ' + Math.max(1,currentPages.length);
+    }
+
+    // arrows
+    document.getElementById('magPrev').addEventListener('click', ()=> jumpPage(currentIndex-1));
+    document.getElementById('magNext').addEventListener('click', ()=> jumpPage(currentIndex+1));
+
+    function jumpPage(i){
+      if(i < 0) i=0;
+      if(i > currentPages.length-1) i = currentPages.length-1;
+      const width = magScroller.clientWidth;
+      magScroller.scrollTo({left: i*width, behavior:'smooth'});
+      currentIndex = i;
+      playFlipSound();
+      updateIndicator();
+    }
+
+    // swipe left/right via pointer (for desktop) & touch (native scroll already works for mobile)
+    let pointerStartX = null;
+    magScroller.addEventListener('pointerdown', (e)=>{
+      pointerStartX = e.clientX;
+    });
+    magScroller.addEventListener('pointerup', (e)=>{
+      if(pointerStartX === null) return;
+      const diff = e.clientX - pointerStartX;
+      if(diff > 80) jumpPage(currentIndex-1);
+      if(diff < -80) jumpPage(currentIndex+1);
+      pointerStartX = null;
+    });
+
+    // keyboard arrows
+    document.addEventListener('keydown', (e)=>{
+      if(!magOverlay.classList.contains('show')) return;
+      if(e.key === 'ArrowRight') jumpPage(currentIndex+1);
+      if(e.key === 'ArrowLeft') jumpPage(currentIndex-1);
+      if(e.key === 'Escape') closeMagazineOverlay();
+    });
+
+    // play page flip
+    function playFlipSound(){
+      const s = document.getElementById('flipSound');
+      if(!s) return;
+      // try play, ignore promise rejection
+      s.currentTime = 0;
+      s.play().catch(()=>{/* user gesture required; ignore */});
+    }
+
+    // ensure overlay closes when clicking outside shell (small safety)
+    magOverlay.addEventListener('click', (e)=>{ if(e.target === magOverlay) closeMagazineOverlay(); });
+
+    // responsive: re-calc page indicator on resize
+    window.addEventListener('resize', ()=> updateIndicator());
+
+    // small polish: when clicking "Get a Quote" scroll to contact
+    document.getElementById('cta-contact').addEventListener('click', ()=> { scrollToSection('contact'); });
+
+    // initial tiny entrance animation for nav brand
+    document.querySelector('.brand').style.opacity = 0;
+    setTimeout(()=>document.querySelector('.brand').style.transition = 'opacity .8s ease',50);
+    setTimeout(()=>document.querySelector('.brand').style.opacity = 1,120);
+  </script>
+</body>
+</html>
